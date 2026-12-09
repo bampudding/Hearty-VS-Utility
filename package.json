@@ -1,0 +1,53 @@
+{
+  "name": "hearty-vs-utility",
+  "displayName": "Hearty VS Utility",
+  "description": "Lightweight Rust LSP-powered VS Code utility for JSX/TSX linked tag editing (with Hangul IME typo recovery), CSS/SCSS Modules, and CSS custom properties.",
+  "version": "0.2.0",
+  "publisher": "bampudding",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bampudding/Hearty-VS-Utility.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact",
+    "onLanguage:scss",
+    "onLanguage:css"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Hearty VS Utility",
+      "properties": {
+        "heartyVsUtility.serverPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to the hearty-vs-utility-server binary. Leave empty to use the bundled binary or PATH."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "build:server": "cargo build --release --manifest-path server/Cargo.toml",
+    "test:server": "cargo test --manifest-path server/Cargo.toml",
+    "vscode:prepublish": "tsc -p ./"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.7.2"
+  }
+}

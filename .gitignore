@@ -1,0 +1,6 @@
+node_modules/
+dist/
+bin/
+*.vsix
+server/target/
+.DS_Store
