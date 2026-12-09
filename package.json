@@ -37,8 +37,8 @@
   },
   "scripts": {
     "typecheck": "bunx tsc --noEmit",
-    "compile": "bun build src/extension.ts --outfile dist/extension.js --target=node --format=cjs --external vscode --sourcemap",
-    "watch": "bun build src/extension.ts --outfile dist/extension.js --target=node --format=cjs --external vscode --sourcemap --watch",
+    "compile": "bun build src/extension.ts --outdir dist --target=node --format=cjs --external vscode --sourcemap",
+    "watch": "bun build src/extension.ts --outdir dist --target=node --format=cjs --external vscode --sourcemap --watch",
     "build:server": "cargo build --release --manifest-path server/Cargo.toml",
     "test:server": "cargo test --manifest-path server/Cargo.toml",
     "vscode:prepublish": "bun run typecheck && bun run compile"
